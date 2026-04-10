@@ -1,0 +1,72 @@
+
+building[icon:building,color:blue]{
+  building_id int pk
+  name varchar
+  location varchar
+}
+
+floor[icon:layers,color:blue]{
+  floor_id int [pk]
+  building_id int [ref: > building.building_id]
+  floor_number int
+}
+
+shaft[icon:box,color:green]{
+  shaft_id int [pk]
+  building_id int [ref: > building.building_id]
+  shaft_number int
+}
+elevator[icon:upload,color:green] {
+  elevator_id int [pk]
+  shaft_id int [ref: > shaft.shaft_id]
+  capacity int
+  current_floor int
+  status varchar
+}
+
+RideRequest [icon:arrow-up,color:orange]{
+  request_id int [pk]
+  floor_id int [ref: > floor.floor_id]
+  direction varchar
+  request_time timestamp
+}
+
+Ride [icon:check-circle,color:orange]{
+  ride_id int [pk]
+  request_id int [ref: > RideRequest.request_id]
+  elevator_id int [ref: > elevator.elevator_id]
+  source_floor int
+  destination_floor int
+  start_time timestamp
+  end_time timestamp
+  status varchar
+}
+
+Table ElevatorStatus[color:yellow] {
+  status_id int [pk]
+  elevator_id int [ref: > elevator.elevator_id]
+  current_floor int
+  direction varchar
+  load int
+  timestamp timestamp
+}
+
+MaintenanceRecord [icon:clock,color:red]{
+  maintenance_id int [pk]
+  elevator_id int [ref: > elevator.elevator_id]
+  issue varchar
+  status varchar
+  start_date date
+  end_date date
+}
+
+UsageLog [color:purple]{
+  log_id int pk
+  elevator_id int [ref: > elevator.elevator_id]
+  ride_id int [ref: > Ride.ride_id]
+  passengers_count int
+  trip_duration int
+  timestamp timestamp
+}
+
+
